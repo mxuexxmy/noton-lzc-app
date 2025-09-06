@@ -1,0 +1,38 @@
+{
+  "name": "noton",
+  "package": "xyz.mxue.app.noton",
+  "description": "免费开放的文档平台，具备本地 AI 功能",
+  "homepage": "https://github.com/bartvantuijn/noton",
+  "author": "bartvantuijn",
+  "app_features": [],
+  "subdomain": "noton",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yaml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "noton_6686_6686": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_ghcr.io_bartvantuijn_noton_latest": {
+    "originalImage": "ghcr.io/bartvantuijn/noton:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/bartvantuijn/noton:7ca985dedb19780f",
+    "timestamp": "2025-09-06T14:27:29.690Z"
+  },
+  "noton_volume_/srv/www/storage/app/public_action": "emptyDir",
+  "noton_volume_/srv/www/storage/app/public_location": "app_data",
+  "image_postgres_16": {
+    "originalImage": "postgres:16",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:3f87eba600a3386c",
+    "timestamp": "2025-09-06T14:29:39.077Z"
+  },
+  "postgres_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "postgres_volume_/var/lib/postgresql/data_location": "app_data"
+}

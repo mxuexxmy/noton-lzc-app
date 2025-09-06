@@ -1,0 +1,45 @@
+lzc-sdk-version: "0.1"
+name: noton
+package: xyz.mxue.app.noton
+version: 0.0.1
+description: 免费开放的文档平台，具备本地 AI 功能
+homepage: https://github.com/bartvantuijn/noton
+author: bartvantuijn
+application:
+  subdomain: noton
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://noton.xyz.mxue.app.noton.lzcapp:6686/
+services:
+  noton:
+    image: registry.lazycat.cloud/mxuexxmy/bartvantuijn/noton:7ca985dedb19780f
+    environment:
+      - APP_NAME=Noton
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:6686
+      - APP_LOCALE=nl
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=noton_database
+      - DB_USERNAME=noton_user
+      - DB_PASSWORD=noton_password
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.1:8b
+      - OLLAMA_TIMEOUT=60
+      - OLLAMA_PULL_TIMEOUT=600
+    binds:
+      - /lzcapp/var/public:/srv/www/storage/app/public
+  postgres:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:3f87eba600a3386c
+    environment:
+      - POSTGRES_DB=noton_database
+      - POSTGRES_USER=noton_user
+      - POSTGRES_PASSWORD=noton_password
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
